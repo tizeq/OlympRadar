@@ -16,7 +16,7 @@ const categories = Object.entries(sections).map(([id, name]) =>
   btn(name, "category:" + id),
 );
 const mainMenu = () =>
-  panel("OlympRadar · Главное меню", [
+  panel("ITolympics · Главное меню", [
     [btn("🔍 Поиск мероприятий", "search")],
     categories.slice(0, 2),
     categories.slice(2),
