@@ -202,18 +202,20 @@ def fsp(getter):
 
 
 def icpc(getter):
-    url = "https://neerc.ifmo.ru/subregions/"
-    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", getter(url), re.S | re.I):
-        match = re.search(r'href="(\.\./regional/nef-\d{4}\.html)">Northern Eurasia Finals</a>', row)
-        if not match or "Russia" not in row:
-            continue
-        dates = re.search(r'class="date"[^>]*>\s*(\d{1,2})[-–](\d{1,2})\s+([A-Za-z]+),\s*(\d{4})', row)
-        if not dates:
-            continue
-        first, last, month, year = dates.groups()
-        start = dt.datetime.strptime(f"{first} {month} {year}", "%d %B %Y").date()
-        end = start.replace(day=int(last))
-        yield dict(title=f"ICPC Northern Eurasia Finals {year}", url=urljoin(url, match[1]),
-                   source="ICPC", category="olympiad", start=start.isoformat(), end=end.isoformat(),
+    url = "https://neerc.ifmo.ru/information/index.html"
+    match = re.search(
+        r"В сезоне\s+(20\d{2})[-–]20\d{2},\s+финальные соревнования Северной Евразии"
+        r"[^<]*?\bс\s+(\d{1,2})\s+по\s+(\d{1,2})\s+([а-яё]+)",
+        getter(url), re.I,
+    )
+    if not match:
+        return
+    year, first, last, month = match.groups()
+    dates = fsp_dates(f"{first}–{last} {month} {year}")
+    if dates:
+        # Keep the edition URL stable so the Russian feed updates the existing row.
+        yield dict(title=f"ICPC — финал Северной Евразии {year}",
+                   url=urljoin(url, f"../regional/nef-{year}.html"),
+                   source="ICPC", category="olympiad", **dates,
                    tags=["programming", "international-ru"],
-                   restrictions="Финал для команд вузов, прошедших региональный отбор ICPC. Есть площадки в России.")
+                   restrictions="Финал для команд вузов, прошедших региональный отбор ICPC.")

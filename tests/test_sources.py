@@ -22,18 +22,17 @@ class SourceTests(unittest.TestCase):
         fixtures = {
             "ctfnews.ru": '<h2 class="calendar-title">Ноябрь 2099</h2><div class="calendar-cell"><div class="calendar-cell__day">7</div><a class="calendar-event" href="/news/game/">CTF &amp; fun</a></div>',
             "olimpiada.ru": '<a href="/activity/123"><span class="headline">Олимпиада</span></a><a href="javascript:alert(1)">bad</a>',
-            "aicrowd.com": '<div class="card card-challenge"><a class="card-img-overlay" href="/challenges/cv">Running</a><a href="/challenges/cv">Vision</a></div>',
-            "devpost.com": '<a href="https://game.devpost.com/?ref=discover">Hackathon</a><a href="https://evil.devpost.com.evil.test/">bad</a>',
         }
         def getter(url):
-            if "codeforces.com" in url:
-                raise TimeoutError()
-            return next((value for host, value in fixtures.items() if host in url), "")
-        with patch.dict(os.environ, {"CTFTIME_ENABLED": "0"}):
-            events = list(sources.collect(getter))
-        self.assertEqual(len(events), 4)
+            match = next((value for host, value in fixtures.items() if host in url), None)
+            if match is not None:
+                return match
+            self.assertTrue(url.startswith(("https://fsp-russia.ru/", "https://neerc.ifmo.ru/information/")), url)
+            return ""
+        events = list(sources.collect(getter))
+        self.assertEqual(len(events), 2)
         self.assertEqual(events[0]["title"], "CTF & fun")
-        self.assertEqual(events[-1]["url"], "https://game.devpost.com/")
+        self.assertEqual([name for name, _ in sources.adapters()], ["CTFNews", "Олимпиада.ру", "ФСП", "ICPC"])
         self.assertTrue(all("rules_text" not in event for event in events))
 
     def test_failure_after_partial_yield_does_not_block_next_source(self):
@@ -169,17 +168,6 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn("registration_end", event)
         self.assertEqual(event["tags"], ["ml"])
         self.assertEqual(event["description"], "Event summary")
-
-    def test_observed_devpost_metadata_and_service_links(self):
-        html = '''<a href="https://info.devpost.com">Grow your developer ecosystem</a>
-        <a href="https://obscura.devpost.com/?ref=discover">OBSCURA: Satellite AI Research Challenge $50 in prizes 162 participants Deadline: Nov 30, 2099 Online</a>
-        <a href="https://old.devpost.com/">Old event Deadline: Nov 30, 2020 Online</a>'''
-        adapter = dict(sources.adapters(lambda _: html))['Devpost']
-        result = list(adapter())
-        self.assertEqual(len(result), 1)
-        self.assertEqual(result[0]['deadline'], '2099-11-30')
-        self.assertEqual(result[0]['format'], 'online')
-        self.assertEqual(result[0]['url'], 'https://obscura.devpost.com/')
 
     def test_observed_devpost_full_rules_and_registration_query(self):
         event = {'title': 'OBSCURA', 'source': 'Devpost', 'url': 'https://obscura.devpost.com/'}

@@ -525,21 +525,10 @@ def aicrowd(getter):
 
 
 def adapters(getter=fetch):
-    yield "Codeforces", lambda: codeforces(getter)
     yield "CTFNews", lambda: calendar_news(getter)
     yield "Олимпиада.ру", lambda: olympiads(getter)
-    yield "AIcrowd", lambda: aicrowd(getter)
-    specs = [
-        ("Devpost", "https://devpost.com/c/artificial-intelligence", lambda p: bool(p.hostname) and p.hostname.endswith(".devpost.com") and p.hostname not in ("secure.devpost.com", "info.devpost.com", "help.devpost.com", "www.devpost.com") and p.path in ("", "/")),
-    ]
-    for name, url, predicate in specs:
-        yield name, lambda name=name, url=url, predicate=predicate: html_events(name, url, predicate, getter)
-    yield "MLH", lambda: extra_sources.mlh(getter)
-    yield "NLnet", lambda: extra_sources.nlnet(getter)
     yield "ФСП", lambda: extra_sources.fsp(getter)
     yield "ICPC", lambda: extra_sources.icpc(getter)
-    if os.getenv("CTFTIME_ENABLED") == "1":
-        yield "CTFtime", lambda: ctftime(getter)
 
 
 def collect(getter=fetch, on_source=None):
@@ -560,8 +549,8 @@ def collect(getter=fetch, on_source=None):
                     continue
                 if urlsplit(event["url"]).scheme != "https":
                     continue
-                # Codeforces already provides an upcoming-only machine-readable feed.
-                if detail_budget and (name not in ("Codeforces", "MLH", "NLnet", "ФСП", "ICPC") or event["url"] in overrides):
+                # The official calendars already provide the fields we use.
+                if detail_budget and (name not in ("ФСП", "ICPC") or event["url"] in overrides):
                     detail_budget -= 1
                     try:
                         event = enrich(event, getter, overrides.get(event["url"]), include_closed=True)

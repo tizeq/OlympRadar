@@ -39,7 +39,6 @@ jobs:
           GEMINI_ADULT_CONFIRMED: ${{ vars.GEMINI_ADULT_CONFIRMED || '0' }}
           GEMINI_AVAILABLE_REGION_CONFIRMED: ${{ vars.GEMINI_AVAILABLE_REGION_CONFIRMED || '0' }}
           GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED || '0' }}
-          CTFTIME_ENABLED: ${{ vars.CTFTIME_ENABLED || '0' }}
           SOURCE_OVERRIDES_FILE: ${{ vars.SOURCE_OVERRIDES_FILE }}
           RADAR_PROFILE_PATH: ${{ vars.RADAR_PROFILE_PATH }}
         run: python -m collector --db .state/catalog/catalog.sqlite --export .state/catalog/catalog.json --legacy .state/legacy.json

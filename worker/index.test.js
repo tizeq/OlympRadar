@@ -256,7 +256,9 @@ test("only olympiads with IT subjects appear in the catalog and search", async (
     const listing = await queryEvents(catalog, { category: "olympiad" });
     assert.deepEqual(listing.items.map(({ id }) => id), ["ai", "informatics", "security"]);
     insert.run("unverified", "Computer Science Olympiad", "olympiad", '["ai"]');
+    db.prepare("INSERT INTO events(id,title,status,category,source) VALUES('mlh','Canadian Hackathon','active','hackathon','MLH')").run();
     assert.equal((await queryEvents(catalog, {})).total, 5);
+    assert.equal((await queryEvents(catalog, { category: "hackathon" })).total, 0);
     assert.equal((await queryEvents(catalog, { category: "olympiad", olympiad_scope: "domestic" })).total, 2);
     assert.equal((await queryEvents(catalog, { category: "olympiad", olympiad_scope: "international" })).total, 1);
     assert.equal((await queryEvents(catalog, { q: "литературе" })).total, 0);
