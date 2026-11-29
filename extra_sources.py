@@ -3,7 +3,7 @@ import datetime as dt
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 
 class MlhPage(HTMLParser):
@@ -113,3 +113,107 @@ def nlnet(getter):
            'url': announcement, 'registration_url': form_url, 'source': 'NLnet', 'category': 'grant',
            'deadline': cutoff.isoformat(), 'restrictions': ' '.join(restrictions),
            'description': 'Грантовый конкурс NLnet для технических проектов. Условия программы и форма подачи опубликованы организатором.'}
+
+FSP_CALENDAR = "https://fsp-russia.ru/kalendar-meropriyatij/"
+RUSSIAN_MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+
+
+class FspCalendar(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.cards = []
+        self.pages = set()
+        self.field = None
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        href = attrs.get("href", "")
+        if tag == "div" and "events-card" in classes:
+            self.cards.append({})
+        if tag == "a" and "page-link" in classes and re.fullmatch(r"/kalendar-meropriyatij/\?p=[1-9]\d?", href):
+            self.pages.add(urljoin(FSP_CALENDAR, href))
+        if not self.cards:
+            return
+        if tag == "div" and "card-main-events__date" in classes:
+            self.field = "date"
+        if tag == "a" and "card-main-events__title" in classes and re.fullmatch(r"/kalendar-meropriyatij/[\w-]+/", href):
+            self.cards[-1]["url"] = urljoin(FSP_CALENDAR, href)
+            self.field = "title"
+
+    def handle_data(self, data):
+        if self.field:
+            card = self.cards[-1]
+            card[self.field] = card.get(self.field, "") + data
+
+    def handle_endtag(self, tag):
+        if (tag == "div" and self.field == "date") or (tag == "a" and self.field == "title"):
+            self.field = None
+
+
+def fsp_dates(label):
+    match = re.fullmatch(
+        r"(\d{1,2})(?:\s+([а-я]+))?(?:\s*[-–—]\s*(\d{1,2}))?\s+([а-я]+)\s+(\d{4})",
+        label.casefold(),
+    )
+    if not match:
+        return {}
+    first, first_month, last, last_month, year = match.groups()
+    try:
+        end_month = RUSSIAN_MONTHS.index(last_month) + 1
+        start_month = RUSSIAN_MONTHS.index(first_month or last_month) + 1
+        start = dt.date(int(year) - (start_month > end_month), start_month, int(first))
+        end = dt.date(int(year), end_month, int(last or first))
+    except ValueError:
+        return {}
+    return {"start": start.isoformat(), "end": end.isoformat()} if start <= end else {}
+
+
+def fsp(getter):
+    pending = [FSP_CALENDAR]
+    visited, seen = set(), set()
+    while pending and len(visited) < 16:
+        url = pending.pop(0)
+        if url in visited:
+            continue
+        visited.add(url)
+        page = FspCalendar(getter(url))
+        pending.extend(sorted(page.pages - visited - set(pending)))
+        for card in page.cards:
+            if not card.get("title") or not card.get("url") or card["url"] in seen:
+                continue
+            seen.add(card["url"])
+            title = " ".join(card["title"].split())
+            label = " ".join(card.get("date", "").split())
+            international = "международн" in title.casefold()
+            if international:
+                # This FSP edition is dated 2026 in the federation's announcement.
+                if "global-coding-championship-cybersecurity-2026" not in card["url"]:
+                    continue
+                if not re.search(r"\b20\d{2}\b", label):
+                    label += " 2026"
+            elif not urlsplit(card["url"]).path.startswith("/kalendar-meropriyatij/ekp-"):
+                continue
+            yield dict(title=title, url=card["url"], source="ФСП", category="olympiad",
+                       description=("Даты по календарю ФСП — " + label) if label else None,
+                       tags=["programming", "fsp", "international-ru" if international else "domestic-ru"],
+                       **fsp_dates(label))
+
+
+def icpc(getter):
+    url = "https://neerc.ifmo.ru/subregions/"
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", getter(url), re.S | re.I):
+        match = re.search(r'href="(\.\./regional/nef-\d{4}\.html)">Northern Eurasia Finals</a>', row)
+        if not match or "Russia" not in row:
+            continue
+        dates = re.search(r'class="date"[^>]*>\s*(\d{1,2})[-–](\d{1,2})\s+([A-Za-z]+),\s*(\d{4})', row)
+        if not dates:
+            continue
+        first, last, month, year = dates.groups()
+        start = dt.datetime.strptime(f"{first} {month} {year}", "%d %B %Y").date()
+        end = start.replace(day=int(last))
+        yield dict(title=f"ICPC Northern Eurasia Finals {year}", url=urljoin(url, match[1]),
+                   source="ICPC", category="olympiad", start=start.isoformat(), end=end.isoformat(),
+                   tags=["programming", "international-ru"],
+                   restrictions="Финал для команд вузов, прошедших региональный отбор ICPC. Есть площадки в России.")

@@ -407,6 +407,13 @@ def olympiad_page(url, getter):
         if href in page.inactive:
             event["status"] = "ended"
             event["registration_open"] = False
+        # These entries have published participation routes through Russian organizers.
+        if href.rstrip("/") in {"/activity/5283", "/activity/5770", "/activity/5698", "/activity/6942"}:
+            event["tags"] = ["international-ru"]
+        elif href.rstrip("/") in {"/activity/5825", "/activity/5828", "/activity/5881", "/activity/4337"}:
+            event["tags"] = ["domestic-ru"]
+        if href.rstrip("/") == "/activity/6942":
+            event["restrictions"] = "Участие через национальный отбор и сборную России."
         stages = page.stages.get(href, [])
         registrations = [(name, start, end) for name, start, end in stages if name.casefold().startswith("регистрац")]
         description = [page.descriptions.get(href, "")]
@@ -419,6 +426,12 @@ def olympiad_page(url, getter):
         periods = [(s, e) for name, s, e in stages if re.fullmatch(r"(?:(?:[ivxlcdm]+|проведение) )?олимпиад[аы]", name.casefold())]
         if len(periods) == 1:
             event["start"], event["end"] = periods[0]
+        if href.rstrip("/") == "/activity/5770" and any(start.startswith("2026-11") for _, start, _ in stages):
+            event.update(
+                start="2026-11-07", end="2027-03-14",
+                registration_end="2026-11-01T15:00:00+03:00", registration_open=False,
+                description="Отборочные туры 7–8 ноября 2026 и 23–24 января 2027. Финал 13–14 марта 2027. https://dovuz.innopolis.university/innopolis-open/ai",
+            )
         yield event
 
 
@@ -523,6 +536,8 @@ def adapters(getter=fetch):
         yield name, lambda name=name, url=url, predicate=predicate: html_events(name, url, predicate, getter)
     yield "MLH", lambda: extra_sources.mlh(getter)
     yield "NLnet", lambda: extra_sources.nlnet(getter)
+    yield "ФСП", lambda: extra_sources.fsp(getter)
+    yield "ICPC", lambda: extra_sources.icpc(getter)
     if os.getenv("CTFTIME_ENABLED") == "1":
         yield "CTFtime", lambda: ctftime(getter)
 
@@ -546,7 +561,7 @@ def collect(getter=fetch, on_source=None):
                 if urlsplit(event["url"]).scheme != "https":
                     continue
                 # Codeforces already provides an upcoming-only machine-readable feed.
-                if detail_budget and (name not in ("Codeforces", "MLH", "NLnet") or event["url"] in overrides):
+                if detail_budget and (name not in ("Codeforces", "MLH", "NLnet", "ФСП", "ICPC") or event["url"] in overrides):
                     detail_budget -= 1
                     try:
                         event = enrich(event, getter, overrides.get(event["url"]), include_closed=True)

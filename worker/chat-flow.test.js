@@ -52,7 +52,7 @@ function fixtureCatalog() {
     source: "Fixture",
     url: "https://example.org/" + i,
     status: "active",
-    tags: ["ai"],
+    tags: ["ai", "domestic-ru"],
     created_at: "2026-11-12T13:00:00Z",
     updated_at: "2026-11-12T13:00:00Z",
   }));
@@ -123,6 +123,7 @@ async function checkFlow(t, catalog) {
   assert.equal(key(main, "🏆 Олимпиады"), "category:olympiad");
   const list = await step(key(main, "🏆 Олимпиады"), true);
   const first = button(list, (b) => b.callback_data.startsWith("event:"));
+  assert.ok(list.text.includes(first.text));
   const card = await step(first.callback_data, true);
   assert.ok(card.text.includes(first.text));
   assert.ok(button(card, (b) => b.url?.startsWith("https://")));
@@ -141,7 +142,7 @@ async function checkFlow(t, catalog) {
     if (!next) break;
     page = await step(next, true);
   }
-  const { total: available } = await queryEvents(DB, { category: "olympiad" });
+  const { total: available } = await queryEvents(DB, { category: "olympiad", olympiad_scope: "domestic" });
   assert.equal(visited.size, Math.min(available, 45));
   const empty = await step("daily", true);
   assert.match(empty.text, /хотя бы один фильтр/);

@@ -222,7 +222,7 @@ test("AI searches use a topic across event types and date-only upper bounds incl
   const d = localDB();
   try {
     const insert = d.db.prepare("INSERT INTO events(id,title,status,category,tags_json,start,registration_end,deadline) VALUES(?,?,'active',?,?,?,?,?)");
-    insert.run("ml","Нейросети","olympiad",'["ai","ml"]',"2027-01-22","2027-01-10T22:30:00Z",null);
+    insert.run("ml","Нейросети","olympiad",'["ai","ml","international-ru"]',"2027-01-22","2027-01-10T22:30:00Z",null);
     insert.run("ctf","Чемпионат","ctf",'["ai"]',null,null,"2027-01-01");
     insert.run("misc","AI mentioned in general rules","olympiad","[]",null,null,null);
     for (const q of ["ИИ", "ai", "искусственный интеллект", "по искусственному интеллекту"])
@@ -246,16 +246,19 @@ test("only olympiads with IT subjects appear in the catalog and search", async (
     const insert = db.prepare(
       "INSERT INTO events(id,title,status,category,tags_json) VALUES(?,?,'active',?,?)",
     );
-    insert.run("literature", "Олимпиада по литературе", "olympiad", '["olympiad"]');
-    insert.run("math", "Интернет-олимпиада по математике", "olympiad", '["olympiad","web"]');
-    insert.run("informatics", "Олимпиада по информатике", "olympiad", '["olympiad"]');
-    insert.run("security", "Олимпиада по информационной безопасности", "olympiad", '["olympiad"]');
-    insert.run("ai", "Олимпиада по нейросетям", "olympiad", '["olympiad","ai"]');
+    insert.run("literature", "Олимпиада по литературе", "olympiad", '["olympiad","domestic-ru"]');
+    insert.run("math", "Интернет-олимпиада по математике", "olympiad", '["olympiad","web","domestic-ru"]');
+    insert.run("informatics", "Олимпиада по информатике", "olympiad", '["olympiad","domestic-ru"]');
+    insert.run("security", "Олимпиада по информационной безопасности", "olympiad", '["olympiad","domestic-ru"]');
+    insert.run("ai", "Олимпиада по нейросетям", "olympiad", '["olympiad","ai","international-ru"]');
     insert.run("ctf", "CTF", "ctf", "[]");
     insert.run("other", "Открытый конкурс", null, "[]");
     const listing = await queryEvents(catalog, { category: "olympiad" });
     assert.deepEqual(listing.items.map(({ id }) => id), ["ai", "informatics", "security"]);
+    insert.run("unverified", "Computer Science Olympiad", "olympiad", '["ai"]');
     assert.equal((await queryEvents(catalog, {})).total, 5);
+    assert.equal((await queryEvents(catalog, { category: "olympiad", olympiad_scope: "domestic" })).total, 2);
+    assert.equal((await queryEvents(catalog, { category: "olympiad", olympiad_scope: "international" })).total, 1);
     assert.equal((await queryEvents(catalog, { q: "литературе" })).total, 0);
     assert.equal((await queryEvents(catalog, { q: "олимпиады по ИИ" })).total, 1);
   } finally {

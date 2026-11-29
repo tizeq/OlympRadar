@@ -24,7 +24,8 @@ export function safeUrl(value) {
 }
 export const visibleEvents = `e.status = 'active' AND (
   e.category IS NULL OR e.category <> 'olympiad'
-  OR EXISTS (
+  OR (EXISTS (SELECT 1 FROM json_each(e.tags_json) WHERE value IN ('domestic-ru', 'international-ru')) AND (
+  EXISTS (
     SELECT 1 FROM json_each(e.tags_json)
     WHERE value IN ('ai', 'ml', 'programming', 'informatics', 'cybersecurity', 'robotics')
   )
@@ -37,6 +38,7 @@ export const visibleEvents = `e.status = 'active' AND (
       OR cybersecurity OR robotics OR informatics OR programming
     )'
   )
+  ))
 )`;
 export function buildEventQuery(input = {}, userId = "") {
   const p =
@@ -77,6 +79,8 @@ export function buildEventQuery(input = {}, userId = "") {
     where.push("(e.ai_policy IS NULL OR e.ai_policy = '')");
   else if (p.ai_policy)
     add("e.ai_policy = ?", String(p.ai_policy).slice(0, 100));
+  if (p.olympiad_scope === "domestic" || p.olympiad_scope === "international")
+    add("EXISTS (SELECT 1 FROM json_each(e.tags_json) WHERE value = ?)", p.olympiad_scope + "-ru");
   if (p.tag)
     add(
       "EXISTS (SELECT 1 FROM json_each(e.tags_json) WHERE value = ?)",

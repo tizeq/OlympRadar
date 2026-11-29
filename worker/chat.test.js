@@ -74,7 +74,7 @@ function fixture(t) {
           "https://example.org/info",
           "source",
           category,
-          '["ai"]',
+          '["ai","domestic-ru"]',
           "active",
           1,
           "online",
@@ -100,6 +100,8 @@ test("Private Telegram menu, all categories, pagination, details and search", as
       "🔍 Поиск мероприятий",
       "🏆 Олимпиады",
       "🚩 CTF",
+      "🌍 Международные олимпиады",
+      "📅 Календарь ФСП",
       "💻 Хакатоны",
       "💰 Гранты",
       "⚙️ Фильтры",
@@ -111,8 +113,8 @@ test("Private Telegram menu, all categories, pagination, details and search", as
     const first = list.reply_markup.inline_keyboard[0][0];
     assert.match(first.text, new RegExp(category));
     const detail = await invoke("", first.callback_data);
-    assert.match(detail.text, /Начало мероприятия: 2028-04-01/);
-    assert.match(detail.text, /Дедлайн: 2028-03-01/);
+    assert.match(detail.text, /Начало мероприятия: 01\.04\.2028/);
+    assert.match(detail.text, /Дедлайн: 01\.03\.2028/);
     assert.doesNotMatch(detail.text, /неизвестно|Призы:|Ограничения:/i);
     assert.doesNotMatch(detail.text, /Регистрация до:/);
     assert.ok(

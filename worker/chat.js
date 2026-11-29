@@ -19,6 +19,7 @@ const mainMenu = () =>
   panel("ITolympics · Главное меню", [
     [btn("🔍 Поиск мероприятий", "search")],
     categories.slice(0, 2),
+    [btn("🌍 Международные олимпиады", "international"), btn("📅 Календарь ФСП", "fsp")],
     categories.slice(2),
     [btn("⚙️ Фильтры", "filters"), btn("🔔 Подписки", "subs")],
   ]);
@@ -77,7 +78,9 @@ function queryLabel(q) {
   return (
     [
       q.q,
-      CATEGORY_LABELS[q.category] || q.category,
+      (q.olympiad_scope === "international" ? "Международные олимпиады с допуском из России" :
+        q.olympiad_scope === "domestic" ? "Российские олимпиады" : CATEGORY_LABELS[q.category] || q.category),
+      q.tag === "fsp" && "Календарь ФСП",
       ...Object.values(options)
         .filter(([, key, v]) => q[key] === v)
         .map(([label]) => label),
@@ -131,9 +134,14 @@ async function results(db, uid, state) {
     return results(db, uid, state);
   }
   const offset = (state.page % 8) * size;
-  const rows = result.items
-    .slice(offset, offset + size)
-    .map((e) => [btn(clean(e.title, 80), "event:" + e.id)]);
+  const entries = result.items.slice(offset, offset + size);
+  const rows = entries.map((event) => [btn(clean(event.title, 80), "event:" + event.id)]);
+  const listing = entries.map((event, i) => {
+    const dates = [event.start, event.end].filter((date, index) => date && (index === 0 || date !== event.start));
+    const when = dates.map(dateLabel).join(" — ") ||
+      (event.source === "ФСП" ? clean(event.description, 80).replace(/^Даты по календарю ФСП — /, "") : "");
+    return (state.page * size + i + 1) + ". " + clean(event.title, 150) + (when ? " · " + when : "");
+  }).join("\n");
   const nav = [];
   if (state.page > 0) nav.push(btn("← Назад", "page:" + (state.page - 1)));
   if ((state.page + 1) * size < result.total)
@@ -148,10 +156,20 @@ async function results(db, uid, state) {
       "\n" +
       (result.total
         ? `Найдено: ${result.total}. Страница ${state.page + 1} из ${Math.ceil(result.total / size)}.`
-        : "Подходящих мероприятий пока нет."),
+        : "Подходящих мероприятий пока нет.") +
+      (listing ? "\n\n" + listing : ""),
     rows,
   );
 }
+function dateLabel(value) {
+  if (!value) return "";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (match) return match[3] + "." + match[2] + "." + match[1];
+  if (!/(Z|[+-]\d{2}:\d{2})$/.test(value) || !Number.isFinite(Date.parse(value))) return value;
+  return new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Moscow" })
+    .format(new Date(value)) + " МСК";
+}
+
 function detail(e) {
   const known = (value, limit) => {
     const text = clean(value, limit);
@@ -159,11 +177,11 @@ function detail(e) {
   };
   const fields = [
     ["Категория", CATEGORY_LABELS[e.category] || e.category],
-    ["Регистрация с", e.registration_start],
-    ["Регистрация до", e.registration_end],
-    ["Начало мероприятия", e.start],
-    ["Конец мероприятия", e.end],
-    ["Дедлайн", e.deadline],
+    ["Регистрация с", dateLabel(e.registration_start)],
+    ["Регистрация до", dateLabel(e.registration_end)],
+    ["Начало мероприятия", dateLabel(e.start)],
+    ["Конец мероприятия", dateLabel(e.end)],
+    ["Дедлайн", dateLabel(e.deadline)],
     [
       "Участие",
       e.registration_open === 1
@@ -263,6 +281,8 @@ async function screen(db, uid, state, settings, action, text) {
   if (action === "search" || text === "/search") {
     state.mode = "search";
     delete state.query.category;
+    delete state.query.olympiad_scope;
+    if (state.query.tag === "fsp") delete state.query.tag;
     delete state.query.q;
     state.page = 0;
     return panel(
@@ -283,6 +303,14 @@ async function screen(db, uid, state, settings, action, text) {
     return showFilters();
   }
   if (action === "catalog") {
+    state.mode = "browse";
+    return results(db, uid, state);
+  }
+  if (action === "international" || action === "fsp") {
+    state.query = action === "international"
+      ? { category: "olympiad", olympiad_scope: "international" }
+      : { category: "olympiad", tag: "fsp" };
+    state.page = 0;
     state.mode = "browse";
     return results(db, uid, state);
   }
@@ -313,7 +341,7 @@ async function screen(db, uid, state, settings, action, text) {
     const [op, arg] = action.split(":");
     state.mode = "browse";
     if (op === "category" && Object.hasOwn(sections, arg)) {
-      state.query = { category: arg };
+      state.query = arg === "olympiad" ? { category: arg, olympiad_scope: "domestic" } : { category: arg };
       state.page = 0;
       return results(db, uid, state);
     }
