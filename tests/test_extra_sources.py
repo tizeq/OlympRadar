@@ -10,6 +10,12 @@ def mlh_page(props):
 
 
 class ExtraSourcesTests(unittest.TestCase):
+    def test_fsp_dates_preserve_precision_and_cross_month_ranges(self):
+        self.assertEqual(extra_sources.fsp_dates("28 февраля – 2 марта 2027"),
+                         {"start": "2027-02-28", "end": "2027-03-02"})
+        self.assertEqual(extra_sources.fsp_dates("февраль 2027"), {})
+        self.assertEqual(extra_sources.fsp_dates("13 марта, 3 апреля 2027"), {})
+
     def test_mlh_follows_only_official_season_and_uses_upcoming_events(self):
         catalog = 'https://www.mlh.com/seasons/2027/events/'
         event = {'name': 'HackEPS', 'url': '/events/hackeps/prizes',

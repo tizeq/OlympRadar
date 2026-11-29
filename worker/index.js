@@ -117,6 +117,7 @@ export function buildEventQuery(input = {}, userId = "") {
     );
   const orders = {
     new: "julianday(e.created_at) DESC",
+    start: "e.start IS NULL,julianday(e.start) ASC",
     deadline: "e.deadline IS NULL,julianday(e.deadline) ASC",
     score: "e.score DESC",
     prize: "e.prize_amount DESC",

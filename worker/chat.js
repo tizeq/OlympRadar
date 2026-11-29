@@ -309,7 +309,7 @@ async function screen(db, uid, state, settings, action, text) {
   if (action === "international" || action === "fsp") {
     state.query = action === "international"
       ? { category: "olympiad", olympiad_scope: "international" }
-      : { category: "olympiad", tag: "fsp" };
+      : { category: "olympiad", tag: "fsp", sort: "start" };
     state.page = 0;
     state.mode = "browse";
     return results(db, uid, state);
