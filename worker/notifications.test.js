@@ -9,7 +9,7 @@ import {
 } from "./notifications.js";
 function fixture() {
   const db = new DatabaseSync(":memory:");
-  for (const file of ["0001_initial.sql", "0002_notifications.sql"])
+  for (const file of ["0001_initial.sql", "0002_notifications.sql", "0003_dates.sql"])
     db.exec(
       readFileSync(new URL("./migrations/" + file, import.meta.url), "utf8"),
     );

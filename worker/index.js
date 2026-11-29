@@ -23,7 +23,8 @@ export function safeUrl(value) {
   }
 }
 export const visibleEvents = `e.status = 'active'
-AND coalesce(e.source, '') NOT IN ('MLH', 'Devpost', 'AIcrowd', 'NLnet', 'CTFtime', 'Codeforces') AND (
+AND coalesce(e.source, '') NOT IN ('MLH', 'Devpost', 'AIcrowd', 'NLnet', 'CTFtime', 'Codeforces')
+AND (e.source IS NOT 'Хакатоны.рус' OR e.end IS NOT NULL OR e.registration_open IS NOT 0) AND (
   e.category IS NULL OR e.category <> 'olympiad'
   OR (EXISTS (SELECT 1 FROM json_each(e.tags_json) WHERE value IN ('domestic-ru', 'international-ru')) AND (
   EXISTS (

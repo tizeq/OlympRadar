@@ -27,12 +27,14 @@ class SourceTests(unittest.TestCase):
             match = next((value for host, value in fixtures.items() if host in url), None)
             if match is not None:
                 return match
-            self.assertTrue(url.startswith(("https://fsp-russia.ru/", "https://neerc.ifmo.ru/information/")), url)
+            self.assertTrue(url.startswith(("https://fsp-russia.ru/", "https://neerc.ifmo.ru/information/", "https://feeds.tildaapi.com/")), url)
+            if url.startswith("https://feeds.tildaapi.com/"):
+                return '{"posts":[]}'
             return ""
         events = list(sources.collect(getter))
         self.assertEqual(len(events), 2)
         self.assertEqual(events[0]["title"], "CTF & fun")
-        self.assertEqual([name for name, _ in sources.adapters()], ["CTFNews", "Олимпиада.ру", "ФСП", "ICPC"])
+        self.assertEqual([name for name, _ in sources.adapters()], ["CTFNews", "Олимпиада.ру", "ФСП", "ICPC", "Хакатоны.рус"])
         self.assertTrue(all("rules_text" not in event for event in events))
 
     def test_failure_after_partial_yield_does_not_block_next_source(self):

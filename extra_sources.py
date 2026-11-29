@@ -1,9 +1,10 @@
 """Official MLH season calendar and NLnet's dated open public call."""
 import datetime as dt
+from html import unescape
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 
 
 class MlhPage(HTMLParser):
@@ -219,3 +220,59 @@ def icpc(getter):
                    source="ICPC", category="olympiad", **dates,
                    tags=["programming", "international-ru"],
                    restrictions="Финал для команд вузов, прошедших региональный отбор ICPC.")
+
+
+HACKATHONS_SITE = "https://www.xn--80aa3anexr8c.xn--p1acf/"
+HACKATHONS_FEED = "https://feeds.tildaapi.com/api/"
+
+
+def hackathons_rus(getter):
+    # Public feed settings used by the site's «Календарь ближайших хакатонов».
+    params = urlencode({"feeduid": "617755803461", "recid": "488755787", "size": 30,
+                        "sort[date]": "desc", "filters[date][>]": "now"})
+    feed = json.loads(getter(HACKATHONS_FEED + "getfeed/?" + params))
+    for item in feed["posts"][:30]:
+        uid = item.get("uid", "")
+        url = item.get("url", "")
+        if not re.fullmatch(r"[a-z0-9]+", uid) or not url.startswith(HACKATHONS_SITE + "tpost/" + uid + "-"):
+            continue
+        detail = json.loads(getter(HACKATHONS_FEED + "getpost/?postuid=" + uid))["post"]
+        title = item.get("title", "").strip()
+        if not title:
+            continue
+        body = detail.get("text", "")
+        link = re.search(r'<a\b[^>]*href="(https://hackrus\.ru/\d+/?)"[^>]*>\s*Зарегистрироваться\s*</a>', body, re.I)
+        text = " ".join(unescape(re.sub(r"<[^>]+>", " ", body)).split())
+        text = text.split("Хочешь узнавать о новых хакатонах")[0].strip()
+        timing = {}
+        dates = re.search(r"Дат[аы] проведения\s*:\s*(\d{1,2}(?:\s*[-–—]\s*\d{1,2})?\s+[а-яё]+\s+20\d{2})", text, re.I)
+        if dates:
+            timing.update(fsp_dates(dates[1]))
+        registration = re.search(r"Регистрация до\s+(\d{1,2})\s+([а-яё]+)(?:\s+(20\d{2}))?", text, re.I)
+        if registration:
+            day, month, year = registration.groups()
+            if not year:
+                # Tilda dates can be editorial placeholders. Corroborate day and
+                # month against the caption and reject implausible year offsets.
+                try:
+                    entry = dt.date.fromisoformat(item["date"][:10])
+                    published = dt.date.fromisoformat(item["published"][:10])
+                    if (entry.day == int(day) and RUSSIAN_MONTHS[entry.month - 1] == month.casefold()
+                            and 0 <= (entry - published).days <= 180):
+                        year = str(entry.year)
+                except (KeyError, TypeError, ValueError):
+                    pass
+            if year:
+                deadline = fsp_dates(f"{day} {month} {year}")
+                if deadline:
+                    timing["registration_end"] = deadline["end"]
+        if not timing:
+            continue
+        parts = {part.strip() for part in item.get("parts", "").split(",")}
+        category = "ctf" if "CTF" in parts else "hackathon"
+        format_ = {frozenset({"online"}): "online", frozenset({"offline"}): "onsite",
+                   frozenset({"online", "offline"}): "hybrid"}.get(frozenset(parts & {"online", "offline"}))
+        yield dict(title=title, url=url, source="Хакатоны.рус", category=category,
+                   format=format_, description=text[:1600], registration_url=link[1] if link else None,
+                   tags=["ai", "ml"] if "DS/ML/AI" in parts else [],
+                   registration_open=True if "Регистрация открыта" in parts else None, **timing)

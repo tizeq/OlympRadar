@@ -529,6 +529,7 @@ def adapters(getter=fetch):
     yield "Олимпиада.ру", lambda: olympiads(getter)
     yield "ФСП", lambda: extra_sources.fsp(getter)
     yield "ICPC", lambda: extra_sources.icpc(getter)
+    yield "Хакатоны.рус", lambda: extra_sources.hackathons_rus(getter)
 
 
 def collect(getter=fetch, on_source=None):
@@ -550,7 +551,7 @@ def collect(getter=fetch, on_source=None):
                 if urlsplit(event["url"]).scheme != "https":
                     continue
                 # The official calendars already provide the fields we use.
-                if detail_budget and (name not in ("ФСП", "ICPC") or event["url"] in overrides):
+                if detail_budget and (name not in ("ФСП", "ICPC", "Хакатоны.рус") or event["url"] in overrides):
                     detail_budget -= 1
                     try:
                         event = enrich(event, getter, overrides.get(event["url"]), include_closed=True)
