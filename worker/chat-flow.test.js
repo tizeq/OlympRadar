@@ -125,7 +125,7 @@ async function checkFlow(t, catalog) {
   const first = button(list, (b) => b.callback_data.startsWith("event:"));
   assert.ok(list.text.includes(first.text));
   const card = await step(first.callback_data, true);
-  assert.ok(card.text.includes(first.text));
+  assert.ok(list.text.includes(card.text.match(/<b>(.*?)<\/b>/)[1]));
   assert.ok(button(card, (b) => b.url?.startsWith("https://")));
   await step(key(card, "← Результаты"), true);
   let page = list;

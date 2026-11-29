@@ -8,19 +8,27 @@ const sections = {
 };
 const btn = (text, callback_data) => ({ text, callback_data });
 const home = () => [btn("🏠 Главное меню", "home")];
-const panel = (text, rows) => ({
-  text,
-  reply_markup: { inline_keyboard: rows },
-});
+const escapeHtml = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function panel(text, rows) {
+  const [heading, ...body] = text.split("\n");
+  return {
+    text: ["<b>" + escapeHtml(heading) + "</b>", ...body.map(escapeHtml)].join("\n"),
+    parse_mode: "HTML",
+    reply_markup: { inline_keyboard: rows },
+  };
+}
 const categories = Object.entries(sections).map(([id, name]) =>
   btn(name, "category:" + id),
 );
 const mainMenu = () =>
-  panel("ITolympics · Главное меню", [
+  panel("ITolympics\n\nВыбери раздел или найди соревнование по названию.", [
     [btn("🔍 Поиск мероприятий", "search")],
     categories.slice(0, 2),
-    [btn("🌍 Международные олимпиады", "international"), btn("📅 Календарь ФСП", "fsp")],
+    [btn("🌍 Международные олимпиады", "international")],
+    [btn("📅 Календарь ФСП", "fsp")],
     categories.slice(2),
+    [btn("🧠 Соревнования по ИИ", "topic:ai"), btn("🟢 Идёт регистрация", "topic:open")],
     [btn("⚙️ Фильтры", "filters"), btn("🔔 Подписки", "subs")],
   ]);
 const options = {
@@ -135,18 +143,25 @@ async function results(db, uid, state) {
   }
   const offset = (state.page % 8) * size;
   const entries = result.items.slice(offset, offset + size);
-  const rows = entries.map((event) => [btn(clean(event.title, 80), "event:" + event.id)]);
+  const rows = entries.map((event, i) => [
+    btn(`${state.page * size + i + 1}. ${clean(event.title, 42)}`, "event:" + event.id),
+  ]);
   const listing = entries.map((event, i) => {
     const dates = [event.start, event.end].filter((date, index) => date && (index === 0 || date !== event.start));
     const when = dates.map(dateLabel).join(" — ") ||
       (event.source === "ФСП" ? clean(event.description, 80).replace(/^Даты по календарю ФСП — /, "") : "");
-    return (state.page * size + i + 1) + ". " + clean(event.title, 150) + (when ? " · " + when : "");
-  }).join("\n");
+    const registration = event.registration_end && event.registration_open !== false
+      ? "Заявки до " + dateLabel(event.registration_end)
+      : "";
+    const meta = [when, formatLabel(event.format), registration].filter(Boolean).join(" · ");
+    return `${state.page * size + i + 1}. ${clean(event.title, 150)}${meta ? "\n" + meta : ""}`;
+  }).join("\n\n");
   const nav = [];
   if (state.page > 0) nav.push(btn("← Назад", "page:" + (state.page - 1)));
   if ((state.page + 1) * size < result.total)
     nav.push(btn("Далее →", "page:" + (state.page + 1)));
   if (nav.length) rows.push(nav);
+  rows.push([btn("🔍 Искать с этими фильтрами", "search:here")]);
   rows.push(
     [btn("⚙️ Фильтры", "filters"), btn("Сохранить поиск", "save")],
     home(),
@@ -156,7 +171,7 @@ async function results(db, uid, state) {
       "\n" +
       (result.total
         ? `Найдено: ${result.total}. Страница ${state.page + 1} из ${Math.ceil(result.total / size)}.`
-        : "Подходящих мероприятий пока нет.") +
+        : "Подходящих мероприятий пока нет. Измени запрос или фильтры.") +
       (listing ? "\n\n" + listing : ""),
     rows,
   );
@@ -170,52 +185,46 @@ function dateLabel(value) {
     .format(new Date(value)) + " МСК";
 }
 
+function formatLabel(value) {
+  const formats = { online: "Онлайн", onsite: "Очно", offline: "Очно", hybrid: "Гибрид" };
+  return Object.hasOwn(formats, value) ? formats[value] : value;
+}
+
 function detail(e) {
   const known = (value, limit) => {
     const text = clean(value, limit);
     return /^неизвестно[.!]?$/iu.test(text) ? "" : text;
   };
+  const description = known(e.description, 650);
   const fields = [
-    ["Категория", CATEGORY_LABELS[e.category] || e.category],
-    ["Регистрация с", dateLabel(e.registration_start)],
     ["Регистрация до", dateLabel(e.registration_end)],
     ["Начало мероприятия", dateLabel(e.start)],
     ["Конец мероприятия", dateLabel(e.end)],
+    ["Регистрация с", dateLabel(e.registration_start)],
     ["Дедлайн", dateLabel(e.deadline)],
-    [
-      "Участие",
-      e.registration_open === 1
-        ? "Регистрация открыта"
-        : e.registration_open === 0
-          ? "Регистрация закрыта"
-          : null,
-    ],
-    [
-      "Формат",
-      { online: "Онлайн", onsite: "Очно", offline: "Очно" }[e.format] ||
-        e.format,
-    ],
+    ["Формат", formatLabel(e.format)],
     ["Призы", e.prize],
     ["Ограничения", e.restrictions],
     ["Правила об ИИ", e.ai_policy],
     ["Источник", e.source],
   ];
   const buttons = [];
-  for (const [text, link] of [
-    ["Источник", e.url],
-    ["Регистрация", e.registration_url],
-  ]) {
-    const url = safeUrl(link);
-    if (url) buttons.push({ text, url });
-  }
+  const registrationUrl = safeUrl(e.registration_url);
+  const sourceUrl = safeUrl(e.url);
+  if (registrationUrl && e.registration_open !== 0 && e.registration_open !== false)
+    buttons.push({ text: "📝 Зарегистрироваться", url: registrationUrl });
+  if (sourceUrl) buttons.push({ text: "↗ Источник", url: sourceUrl });
   return panel(
     [
       clean(e.title, 220),
-      known(e.description, 650),
+      [CATEGORY_LABELS[e.category] || e.category,
+        e.registration_open === 1 ? "🟢 Регистрация открыта" :
+          e.registration_open === 0 ? "Регистрация закрыта" : ""].filter(Boolean).join(" · "),
       ...fields
         .map(([label, value]) => [label, known(value, 180)])
         .filter(([, value]) => value)
         .map(([label, value]) => label + ": " + value),
+      description ? "\n" + description : "",
     ]
       .filter(Boolean)
       .join("\n"),
@@ -278,17 +287,21 @@ async function screen(db, uid, state, settings, action, text) {
     state.mode = "browse";
     return mainMenu();
   }
-  if (action === "search" || text === "/search") {
+  if (action === "search" || action === "search:here" || text === "/search") {
+    if (action !== "search:here") state.query = {};
+    else delete state.query.q;
     state.mode = "search";
-    delete state.query.category;
-    delete state.query.olympiad_scope;
-    if (state.query.tag === "fsp") delete state.query.tag;
-    delete state.query.q;
     state.page = 0;
     return panel(
-      "Напишите название или тему мероприятия, например «искусственный интеллект».",
+      "Поиск\n\nНапиши название или тему, например «ИИ», «CTF» или «ЮKassa».",
       [home()],
     );
+  }
+  if (action === "topic:ai" || action === "topic:open") {
+    state.query = action === "topic:ai" ? { tag: "ai" } : { registration_open: true };
+    state.page = 0;
+    state.mode = "browse";
+    return results(db, uid, state);
   }
   if (action === "filters") {
     state.mode = "browse";

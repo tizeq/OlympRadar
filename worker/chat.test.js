@@ -104,6 +104,8 @@ test("Private Telegram menu, all categories, pagination, details and search", as
       "📅 Календарь ФСП",
       "💻 Хакатоны",
       "💰 Гранты",
+      "🧠 Соревнования по ИИ",
+      "🟢 Идёт регистрация",
       "⚙️ Фильтры",
       "🔔 Подписки",
     ],
@@ -127,8 +129,14 @@ test("Private Telegram menu, all categories, pagination, details and search", as
   await invoke("", "category:ctf");
   assert.match((await invoke("", "page:1")).text, /Страница 2 из 2/);
   await invoke("", "page:0");
-  await invoke("", "reset");
+  await invoke("", "option:online");
   await invoke("", "search");
+  const escaped = await invoke("<b>&");
+  assert.equal(escaped.parse_mode, "HTML");
+  assert.match(escaped.text, /&lt;b&gt;&amp;/);
+  assert.doesNotMatch(escaped.text, /Онлайн/);
+  await invoke("", "topic:ai");
+  assert.match((await invoke("", "search:here")).text, /Поиск/);
   assert.match((await invoke("AI")).text, /Найдено: 11/);
   assert.match((await invoke("nonexistent")).text, /пока нет/);
   await invoke("", "home");
