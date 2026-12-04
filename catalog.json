@@ -5080,7 +5080,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-03",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/137101",
     "restrictions": null,
@@ -5092,7 +5092,7 @@
       "ctf"
     ],
     "title": "Кибербезопасность в финансах",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-04T04:20:09.075922+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/evasyytap1-kiberbezopasnost-v-finansah"
   },
   {
