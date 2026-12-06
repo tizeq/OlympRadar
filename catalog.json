@@ -2400,7 +2400,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-05",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/140301",
     "restrictions": null,
@@ -2412,7 +2412,7 @@
       "hackathon"
     ],
     "title": "Онлайн Хакатон по разработке приложения Центра управления полетами",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-06T11:57:06.382958+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/vplh4htys1-onlain-hakaton-po-razrabotke-prilozheniy"
   },
   {
