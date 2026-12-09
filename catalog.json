@@ -251,7 +251,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-08",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/137901",
     "restrictions": null,
@@ -265,7 +265,7 @@
       "ml"
     ],
     "title": "Avito ML Cup 2026",
-    "updated_at": "2026-12-05T11:59:25.713823+00:00",
+    "updated_at": "2026-12-09T16:48:10.126626+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/nvz0vr4gg1-avito-ml-cup-2026"
   },
   {
@@ -707,12 +707,12 @@
     "score": 10,
     "source": "Codeforces",
     "start": "2026-12-08T14:35:00+00:00",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "programming"
     ],
     "title": "Kotlin Heroes: Episode 15",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-09T16:48:10.126626+00:00",
     "url": "https://codeforces.com/contest/2282"
   },
   {
@@ -2715,12 +2715,12 @@
     "score": 10,
     "source": "Codeforces",
     "start": "2026-12-01T14:30:00+00:00",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "programming"
     ],
     "title": "Kotlin Heroes: Practice 15",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-09T16:48:10.126626+00:00",
     "url": "https://codeforces.com/contest/2286"
   },
   {
@@ -3155,6 +3155,40 @@
     "title": "Корпоративная кибербезопасность",
     "updated_at": "2026-11-29T21:16:49.670801+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/stjv03msv1-korporativnaya-kiberbezopasnost"
+  },
+  {
+    "age_max": null,
+    "age_min": null,
+    "ai_policy": null,
+    "category": "hackathon",
+    "country": null,
+    "created_at": "2026-12-09T16:48:10.126626+00:00",
+    "deadline": null,
+    "description": "Юных программистов и разработчиков игр от 8 до 17 лет приглашают из Твери и Тверской области принять участие в региональном хакатоне «Кодируй и побеждай»! Открыта регистрация на региональный хакатон «Кодируй и побеждай» для юных разработчиков Тверской области. Что ждёт участников? Два этапа: дистанционный отборочный и очный финал. Возможность участвовать индивидуально или в команде до 3 человек. Разные направления для начинающих и опытных разработчиков — от Scratch до Unity и Unreal Engine. Номинации хакатона: Программирование микроэлектроники: Тинкеркад (12–14 и 15–17 лет). Основы программирования: Scratch (8–11 лет); C#, Python и Java (12–14 и 15–17 лет). Разработка игр: Scratch (8–11 лет); Unreal Engine и Unity (12–14 и 15–17 лет). Победители и призёры отборочного этапа, а также участники, прошедшие в финал, будут объявлены отдельно в группе организаторов. Этапы проведения: Отборочный этап (дистанционно): 8 декабря 2026 г. – 14 января 2027 г. — регистрация; 15 января – 29 января 2027 г. — выполнение и отправка заданий. Зарегистрированные участники получат задания на электронную почту. Финальный этап (очно): 28 февраля 2027 года, ДТ «Кванториум», г. Тверь, ул. Студенческий, 28. Регистрация до 14 января: Зарегистрироваться",
+    "difficulty": null,
+    "end": null,
+    "format": "hybrid",
+    "free": null,
+    "id": "90a8c98fa35af80da015f18a",
+    "prize": null,
+    "prize_amount": null,
+    "prize_currency": null,
+    "registration_end": "2027-01-14",
+    "registration_open": true,
+    "registration_start": null,
+    "registration_url": "https://hackrus.ru/141401",
+    "restrictions": null,
+    "score": 45,
+    "source": "Хакатоны.рус",
+    "start": null,
+    "status": "active",
+    "tags": [
+      "hackathon",
+      "programming"
+    ],
+    "title": "Кодируй и побеждай",
+    "updated_at": "2026-12-09T16:48:10.126626+00:00",
+    "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/8z36o6flu1-kodirui-i-pobezhdai"
   },
   {
     "age_max": null,
