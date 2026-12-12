@@ -1719,7 +1719,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-11",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/140701",
     "restrictions": null,
@@ -1732,7 +1732,7 @@
       "programming"
     ],
     "title": "KEEP-ALIVE",
-    "updated_at": "2026-12-03T02:21:59.510370+00:00",
+    "updated_at": "2026-12-12T18:17:28.529305+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/r791zxrjl1-keep-alive"
   },
   {
