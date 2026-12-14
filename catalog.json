@@ -123,12 +123,12 @@
     "score": 60,
     "source": "CTFNews",
     "start": "2026-12-13",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "ctf"
     ],
     "title": "AD-тренировка от ЦУ",
-    "updated_at": "2026-12-01T21:08:40.080720+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://ctfnews.ru/news/cu-ad-train/"
   },
   {
@@ -1760,12 +1760,12 @@
     "score": 10,
     "source": "Codeforces",
     "start": "2026-12-14T14:35:00+00:00",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "programming"
     ],
     "title": "Educational Codeforces Round 197 (Rated for Div. 2)",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://codeforces.com/contest/2293"
   },
   {
@@ -1793,14 +1793,14 @@
     "score": 10,
     "source": "ICPC",
     "start": "2026-12-11",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "international-ru",
       "olympiad",
       "programming"
     ],
     "title": "ICPC — финал Северной Евразии 2026",
-    "updated_at": "2026-11-30T13:43:50.700568+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://neerc.ifmo.ru/regional/nef-2026.html"
   },
   {
@@ -2373,7 +2373,7 @@
     "score": 20,
     "source": "ФСП",
     "start": "2026-12-10",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "fsp",
       "international-ru",
@@ -2381,7 +2381,7 @@
       "programming"
     ],
     "title": "Global Coding Championship Cybersecurity — международное соревнование по информационной безопасности",
-    "updated_at": "2026-11-29T20:55:06.722175+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://fsp-russia.ru/kalendar-meropriyatij/global-coding-championship-cybersecurity-2026/"
   },
   {
@@ -3173,7 +3173,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-13",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/139001",
     "restrictions": null,
@@ -3186,7 +3186,7 @@
       "web"
     ],
     "title": "Корпоративная кибербезопасность",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/stjv03msv1-korporativnaya-kiberbezopasnost"
   },
   {
@@ -3640,7 +3640,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-13",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/140401",
     "restrictions": null,
@@ -3652,7 +3652,7 @@
       "hackathon"
     ],
     "title": "GAME JAM",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/9ua2jyogs1-game-jam"
   },
   {
@@ -4670,7 +4670,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-13",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": "2026-11-14",
     "registration_url": null,
     "restrictions": null,
@@ -4682,7 +4682,7 @@
       "olympiad"
     ],
     "title": "Московская традиционная олимпиада по лингвистике",
-    "updated_at": "2026-12-11T19:38:06.502658+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://olimpiada.ru/activity/39"
   },
   {
@@ -5510,6 +5510,39 @@
     "age_max": null,
     "age_min": null,
     "ai_policy": null,
+    "category": "ctf",
+    "country": null,
+    "created_at": "2026-12-14T19:20:56.013653+00:00",
+    "deadline": null,
+    "description": null,
+    "difficulty": null,
+    "end": "2026-12-26",
+    "format": null,
+    "free": null,
+    "id": "eef9a7e72f8d86a4c6a363af",
+    "prize": null,
+    "prize_amount": null,
+    "prize_currency": null,
+    "registration_end": null,
+    "registration_open": null,
+    "registration_start": null,
+    "registration_url": null,
+    "restrictions": null,
+    "score": 50,
+    "source": "CTFNews",
+    "start": "2026-12-26",
+    "status": "active",
+    "tags": [
+      "ctf"
+    ],
+    "title": "Новогодний школьный CTF в Череповце",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
+    "url": "https://ctfnews.ru/news/newyear-school-ctf-cherepovets-2026/"
+  },
+  {
+    "age_max": null,
+    "age_min": null,
+    "ai_policy": null,
     "category": "hackathon",
     "country": null,
     "created_at": "2026-11-29T21:16:49.670801+00:00",
@@ -5659,7 +5692,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-13",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/140601",
     "restrictions": null,
@@ -5674,7 +5707,7 @@
       "ml"
     ],
     "title": "Первый Калининградский ИИ-хакатон",
-    "updated_at": "2026-12-03T02:21:59.510370+00:00",
+    "updated_at": "2026-12-14T19:20:56.013653+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/kmytr075i1-pervii-kaliningradskii-ii-hakaton"
   },
   {
