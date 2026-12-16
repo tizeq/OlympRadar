@@ -3530,7 +3530,7 @@
     "country": null,
     "created_at": "2026-11-24T19:58:55.972794+00:00",
     "deadline": null,
-    "description": "",
+    "description": "Отборочный этап: 2026-12-15 — 2027-01-15.",
     "difficulty": null,
     "end": null,
     "format": null,
@@ -3552,7 +3552,7 @@
       "olympiad"
     ],
     "title": "Олимпиада «Покори Воробьевы горы!» по математике",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-16T14:25:51.536978+00:00",
     "url": "https://olimpiada.ru/activity/115"
   },
   {
@@ -3843,7 +3843,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-15",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": "2026-11-01",
     "registration_url": null,
     "restrictions": null,
@@ -3855,7 +3855,7 @@
       "olympiad"
     ],
     "title": "Олимпиада по экономике в рамках международного экономического фестиваля «Сибириада. Шаг в мечту»",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-16T14:25:51.536978+00:00",
     "url": "https://olimpiada.ru/activity/242"
   },
   {
@@ -5038,7 +5038,7 @@
     "country": null,
     "created_at": "2026-11-24T19:58:55.972794+00:00",
     "deadline": null,
-    "description": "",
+    "description": "Отборочный этап: 2026-12-15 — 2027-01-15.",
     "difficulty": null,
     "end": null,
     "format": null,
@@ -5060,7 +5060,7 @@
       "olympiad"
     ],
     "title": "Олимпиада «Покори Воробьевы горы!» по обществознанию",
-    "updated_at": "2026-11-24T20:22:53.627785+00:00",
+    "updated_at": "2026-12-16T14:25:51.536978+00:00",
     "url": "https://olimpiada.ru/activity/116"
   },
   {
