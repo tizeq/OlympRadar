@@ -1000,7 +1000,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-16",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/140001",
     "restrictions": null,
@@ -1013,7 +1013,7 @@
       "ctf"
     ],
     "title": "ICO и ICOA 2027",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-17T09:53:53.745031+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/0m3gfpc6d1-ico-i-icoa-2027"
   },
   {
@@ -2894,6 +2894,39 @@
     "age_max": null,
     "age_min": null,
     "ai_policy": null,
+    "category": "ctf",
+    "country": null,
+    "created_at": "2026-12-17T09:53:53.745031+00:00",
+    "deadline": null,
+    "description": "26 декабря в Череповце состоится очное соревнование по информационной безопасности для учеников 7–11-х классов. По легенде: Гринч похитил флаги, и теперь участникам предстоит их вернуть! Для этого нужно будет расшифровывать сообщения, искать цифровые следы и решать головоломки. Организаторы подготовили задания разного уровня сложности, поэтому попробовать свои силы смогут даже новички. Участвовать можно командами по 2–3 человека. Объединяться разрешается с учениками из разных классов и школ. Если у тебя пока нет команды, её можно будет найти прямо на площадке. Регистрация на месте начнётся в 9:30, старт соревнования — в 10:00. Завершится игра в 13:00. Победителей ждут кубки, дипломы, сертификаты и памятные призы. Формат: офлайн, г. Череповец, Образовательный центр № 11, проспект Луначарского, 44. Регистрация до 24 декабря: Важно! Для участия отправьте заявку на sch11cher@yandex.ru с темой письма «CTF-2026». Укажите школу, класс, состав команды, капитана и контактные данные. Если у вас нет собственного ноутбука, обязательно сообщите об этом в заявке.",
+    "difficulty": null,
+    "end": null,
+    "format": "onsite",
+    "free": null,
+    "id": "843681efa2a237061d13949c",
+    "prize": null,
+    "prize_amount": null,
+    "prize_currency": null,
+    "registration_end": "2026-12-24",
+    "registration_open": true,
+    "registration_start": null,
+    "registration_url": null,
+    "restrictions": null,
+    "score": 55,
+    "source": "Хакатоны.рус",
+    "start": null,
+    "status": "active",
+    "tags": [
+      "ctf"
+    ],
+    "title": "ЧЕРЕПОВЕЦКИЙ ШКОЛЬНЫЙ CTF",
+    "updated_at": "2026-12-17T09:53:53.745031+00:00",
+    "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/409ids1rj1-cherepovetskii-shkolnii-ctf"
+  },
+  {
+    "age_max": null,
+    "age_min": null,
+    "ai_policy": null,
     "category": "hackathon",
     "country": null,
     "created_at": "2026-12-03T02:21:59.510370+00:00",
@@ -4566,7 +4599,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-16",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/141501",
     "restrictions": null,
@@ -4580,7 +4613,7 @@
       "ml"
     ],
     "title": "AI-хакатон по переносимости ML-моделей",
-    "updated_at": "2026-12-10T18:15:37.891148+00:00",
+    "updated_at": "2026-12-17T09:53:53.745031+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/vrnljuafr1-ai-hakaton-po-perenosimosti-ml-modelei"
   },
   {
