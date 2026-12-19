@@ -1605,7 +1605,7 @@
     "country": null,
     "created_at": "2026-11-24T20:26:30.483001+00:00",
     "deadline": null,
-    "description": "Регистрация на отборочный этап: 2026-10-10 — 2026-12-01. Отборочный этап: 2026-10-20 — 2026-12-01.",
+    "description": "Регистрация на отборочный этап: 2026-10-10 — 2026-12-01. Отборочный этап: 2026-10-20 — 2026-12-01. Финал: 2027-02-06 — 2027-02-06.",
     "difficulty": null,
     "end": null,
     "format": null,
@@ -1629,7 +1629,7 @@
       "olympiad"
     ],
     "title": "Олимпиада СПбГУ по математическому моделированию и искусственному интеллекту",
-    "updated_at": "2026-12-03T02:21:59.510370+00:00",
+    "updated_at": "2026-12-19T09:15:44.683491+00:00",
     "url": "https://olimpiada.ru/activity/5828"
   },
   {
@@ -2604,7 +2604,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-18",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/139501",
     "restrictions": null,
@@ -2616,7 +2616,7 @@
       "ctf"
     ],
     "title": "Оттиск",
-    "updated_at": "2026-11-29T21:16:49.670801+00:00",
+    "updated_at": "2026-12-19T09:15:44.683491+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/0j5hcoktd1-ottisk"
   },
   {
