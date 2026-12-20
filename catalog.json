@@ -941,12 +941,12 @@
     "score": 45,
     "source": "Хакатоны.рус",
     "start": "2026-12-19",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "ctf"
     ],
     "title": "Лига ЦТФ, Раунд 2",
-    "updated_at": "2026-12-05T11:59:25.713823+00:00",
+    "updated_at": "2026-12-20T09:25:22.247491+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/lj0t9unci1-liga-tstf-raund-2"
   },
   {
@@ -2611,12 +2611,12 @@
     "score": 50,
     "source": "Хакатоны.рус",
     "start": "2026-12-19",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "ctf"
     ],
     "title": "Оттиск",
-    "updated_at": "2026-12-19T09:15:44.683491+00:00",
+    "updated_at": "2026-12-20T09:25:22.247491+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/0j5hcoktd1-ottisk"
   },
   {
@@ -3713,13 +3713,13 @@
     "score": 20,
     "source": "CTFNews",
     "start": "2026-12-19",
-    "status": "active",
+    "status": "ended",
     "tags": [
       "ai",
       "ai-security"
     ],
     "title": "Отбор ICO/ICOA",
-    "updated_at": "2026-12-03T02:21:59.510370+00:00",
+    "updated_at": "2026-12-20T09:25:22.247491+00:00",
     "url": "https://ctfnews.ru/news/welcome-ico-2027/"
   },
   {
@@ -5317,7 +5317,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-19",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": "https://hackrus.ru/141801",
     "restrictions": null,
@@ -5329,7 +5329,7 @@
       "ctf"
     ],
     "title": "New Year CSF CTF",
-    "updated_at": "2026-12-11T19:38:06.502658+00:00",
+    "updated_at": "2026-12-20T09:25:22.247491+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/oi643mk861-new-year-csf-ctf"
   },
   {
