@@ -2977,7 +2977,7 @@
     "prize_amount": null,
     "prize_currency": null,
     "registration_end": "2026-12-24",
-    "registration_open": true,
+    "registration_open": false,
     "registration_start": null,
     "registration_url": null,
     "restrictions": null,
@@ -2989,7 +2989,7 @@
       "ctf"
     ],
     "title": "ЧЕРЕПОВЕЦКИЙ ШКОЛЬНЫЙ CTF",
-    "updated_at": "2026-12-17T09:53:53.745031+00:00",
+    "updated_at": "2026-12-25T10:37:10.690069+00:00",
     "url": "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/409ids1rj1-cherepovetskii-shkolnii-ctf"
   },
   {
